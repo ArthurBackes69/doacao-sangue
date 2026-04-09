@@ -1,6 +1,7 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    background-color: hsl(184, 100%, 92%);
+background-image: url(assets/Captura\ de\ tela\ 2026-04-09\ 082838.png);
 }
 
 .container {
@@ -44,4 +45,30 @@ button:hover {
 
 ul {
     margin-top: 15px;
+}
+
+nav{
+display: flex;
+justify-content: space-around;
+align-items: center;
+margin: 0%;
+
+background-color: rgb(0, 0, 0);
+font-family: Georgia, 'Times New Roman', Times, serif;
+
+color: rgb(113, 246, 255);
+
+}
+#mascote{
+position: fixed;
+bottom: 10px;
+right: 10px;
+width: 120px;
+z-index: 1000;
+}
+
+#mascote{
+width: 80px;
+bottom: 5px;
+right: 5px;
 }

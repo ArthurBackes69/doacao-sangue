@@ -4,11 +4,24 @@ const lista = document.getElementById("listaDoadores");
 
 let doadores = [];
 
-
 const campoTelefone = document.getElementById("telefone");
 
 campoTelefone.addEventListener("input", () => {
-    campoTelefone.value = campoTelefone.value.replace(/\D/g, "");
+    let valor = campoTelefone.value.replace(/\D/g, "");
+
+    valor = valor.substring(0, 11);
+
+    if (valor.length > 10) {
+        valor = valor.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+    } else if (valor.length > 6) {
+        valor = valor.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+    } else if (valor.length > 2) {
+        valor = valor.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+    } else {
+        valor = valor.replace(/(\d*)/, "($1");
+    }
+
+    campoTelefone.value = valor;
 });
 
 form.addEventListener("submit", function (e) {
@@ -21,12 +34,10 @@ form.addEventListener("submit", function (e) {
     const idade = Number(document.getElementById("idade").value);
     const peso = Number(document.getElementById("peso").value);
     const tipoSanguineo = document.getElementById("tipoSanguineo").value;
-    const telefone = document.getElementById("telefone").value.trim();
+    const telefone = document.getElementById("telefone").value.replace(/\D/g, "");
     const cidade = document.getElementById("cidade").value.trim();
     const estado = document.getElementById("estado").value.trim();
-
     
-
     if (!nome.includes(" ")) {
         return erro("Informe nome e sobrenome.");
     }
@@ -48,17 +59,15 @@ form.addEventListener("submit", function (e) {
         return erro("Selecione o tipo sanguíneo.");
     }
 
-    
-    const telefoneValido = /^\d+$/;
+    const telefoneValido = /^\d{10,11}$/;
     if (!telefoneValido.test(telefone)) {
-        return erro("Telefone deve conter apenas números.");
+        return erro("Telefone inválido. Use DDD + número.");
     }
 
     if (!cidade || !estado) {
         return erro("Preencha todos os campos.");
     }
 
-   
     const doador = {
         nome,
         email,
@@ -81,12 +90,10 @@ form.addEventListener("submit", function (e) {
     mensagem.textContent = "Cadastro realizado com sucesso!";
 });
 
-
 function erro(msg) {
     mensagem.style.color = "red";
     mensagem.textContent = msg;
 }
-
 
 function mostrarNaTela() {
     lista.innerHTML = "";
