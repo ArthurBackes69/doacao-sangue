@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Doadores de Sangue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Cadastro de Doadores</h1>
+
+        <form id="formDoacao">
+
+            <input type="text" id="nome" placeholder="Nome completo" required>
+
+            <input type="email" id="email" placeholder="Email" required>
+
+            <input type="number" id="idade" placeholder="Idade" min="16" required>
+
+            <input type="number" id="peso" placeholder="Peso (kg)" min="50" required>
+
+            <select id="tipoSanguineo" required>
+                <option value="">Selecione o tipo sanguíneo</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <input type="text" id="telefone" placeholder="Telefone (somente números)" required>
+
+            <input type="text" id="cidade" placeholder="Cidade" required>
+
+            <input type="text" id="estado" placeholder="Estado" required>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <div id="mensagem"></div>
+
+        <h2>Doadores cadastrados</h2>
+        <ul id="listaDoadores"></ul>
+    </div>
+
+   
+    <script src="script.js"></script>
+
+</body>
+</html>
